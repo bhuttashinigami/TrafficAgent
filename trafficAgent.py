@@ -8,7 +8,6 @@ from pydantic import BaseModel, Field, field_validator
 from typing import Dict, List, Optional
 from enum import Enum
 
-from enum import Enum
 
 # Pydantic Models for Validation
 class SignalDirection(str, Enum):
@@ -116,7 +115,7 @@ class TrafficIntersectionAgent:
         """Calculate green time based on traffic density"""
         traffic = self.traffic_counts[road]
         # More cars = more green time (adaptive algorithm)
-        extra_time = min(traffic // 2, 20)  # Max 20 extra seconds
+        extra_time = min(traffic // 3, 20)  # Max 20 extra seconds
         return self.base_green_time + extra_time
     
     def add_traffic(self):
